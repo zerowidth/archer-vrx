@@ -7,3 +7,6 @@ publish = false
 
 [lib]
 name = "avrx"
+
+[dependencies]
+num-complex = "0.4"
