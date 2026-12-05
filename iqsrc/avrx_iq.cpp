@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // avrx-iq: one Archer (RTL8812BU) as an IQ source on stdout, for the avrx decoders.
 //
-//   avrx-iq --freq 5800 [--rate 40|20] [--offset MHZ] [--gain DB | --agc] [--path a|b] [--bus N --port P] [--seconds S]
+//   avrx-iq --freq 5800 [--rate 20|40] [--offset MHZ] [--gain DB | --agc] [--path a|b] [--bus N --port P] [--seconds S]
 //   avrx-iq --list
 //
 // stdout: frames of a 40-byte header (AVIQ, u16 version 1, u16 flags, u32 gen, u32 samples, u64 seq, f64 fs,
@@ -231,7 +231,7 @@ bool pick(int &bus, std::string &port) {
 int main(int argc, char **argv) {
   std::signal(SIGPIPE, SIG_IGN);
   RxSettings set;
-  set.rate_sel = 1;
+  set.rate_sel = 2;
   set.gain_db = 20;
   int bus = -1;
   std::string port;
@@ -255,7 +255,7 @@ int main(int argc, char **argv) {
       return 0;
     }
     else {
-      std::fprintf(stderr, "usage: avrx-iq --freq MHZ [--rate 40|20] [--offset MHZ] [--gain DB | --agc] [--path a|b] [--bus N --port P] "
+      std::fprintf(stderr, "usage: avrx-iq --freq MHZ [--rate 20|40] [--offset MHZ] [--gain DB | --agc] [--path a|b] [--bus N --port P] "
                            "[--seconds S] | --list\n");
       return 2;
     }
