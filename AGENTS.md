@@ -6,6 +6,7 @@ An event FPV video receiver built from TP-Link Archer RTL8812BU USB Wi-Fi adapte
 
 - `decoder/`: Rust decoders (HDZero and analog) and their tools (`avrx-replay`, `avrx-analog`, `avrx-live`, `avrx-iq-replay`).
 - `server/`: `avrx-server`, which runs a pipeline per adapter and serves a web page, JSON API and RTSP (via mediamtx).
+- `rotorhazard/`: a RotorHazard VRx control plugin that drives the server's API.
 - `iqsrc/`: `avrx-iq`, the adapter's I/Q source on stdout, built against wifi-sdr (GPL-2.0, separate process).
 - `patches/`: macOS patches for wifi-sdr and kepyur.
 - `docs/`: knowledge. Start at `docs/INDEX.md`.
