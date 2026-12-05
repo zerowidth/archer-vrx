@@ -1,10 +1,11 @@
 # archer-vrx
 
-An event FPV video receiver built from TP-Link Archer RTL8812BU USB Wi-Fi adapters on a Mac: wifi-sdr turns each adapter into an I/Q source, Rust decoders turn analog and HDZero into pictures, and a Go server (to come) supervises, records and serves them.
+An event FPV video receiver built from TP-Link Archer RTL8812BU USB Wi-Fi adapters on a Mac: wifi-sdr turns each adapter into an I/Q source, Rust decoders turn analog and HDZero into pictures, and a Go server (`server/`) supervises and serves them.
 
 ## Layout
 
 - `decoder/`: Rust decoders (HDZero and analog) and their tools (`avrx-replay`, `avrx-analog`, `avrx-live`, `avrx-iq-replay`).
+- `server/`: `avrx-server`, which runs a pipeline per adapter and serves a web page, JSON API and RTSP (via mediamtx).
 - `iqsrc/`: `avrx-iq`, the adapter's I/Q source on stdout, built against wifi-sdr (GPL-2.0, separate process).
 - `patches/`: macOS patches for wifi-sdr and kepyur.
 - `docs/`: knowledge. Start at `docs/INDEX.md`.
