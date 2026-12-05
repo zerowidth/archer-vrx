@@ -46,23 +46,23 @@ task :replay, [:capture] => :build do |_, a|
   sh "target/release/avrx-iq-replay #{a.fetch(:capture)} --loop | target/release/avrx-live | #{FFPLAY.join(' ')}"
 end
 
-FPV = File.expand_path(ENV.fetch("FPV", "~/Documents/projects/fpv"))
-P4VRX = ENV.fetch("P4VRX", "#{FPV}/p4vrx")
-CAPTURES = ENV.fetch("HDZ_CAPTURES", "#{FPV}/hdzero-captures")
+# A p4vrx checkout (https://github.com/zerowidth/p4vrx), by default beside this one.
+P4VRX = ENV.fetch("P4VRX", File.expand_path("../p4vrx", __dir__))
 CHECK_CAPTURES = %w[iq-R8-20261118-191442 iq-20261104-191225.0 iq-R8-20261118-195448].freeze
 
 desc "Decode C5 captures with p4vrx's hdzrx_host and avrx-replay; batch slots must agree to 1 in 10,000; the stream may lose a frame and have up to 10 % more noisy slots"
 task check: :build do
+  captures = ENV.fetch("HDZ_CAPTURES") { abort "set HDZ_CAPTURES to a directory holding the C5 captures #{CHECK_CAPTURES.join(', ')}" }
   require "json"
   require "tmpdir"
   src = %w[host/main.c phy.c codec.c fft.c slots.c].map { |f| "#{P4VRX}/hdzrx/#{f}" }
   ref = "target/hdzrx_host"
   sh "cc", "-O2", "-fcx-limited-range", "-o", ref, *src, "-lm" unless uptodate?(ref, src)
-  # outside ~/Documents, so the dumps don't get synced
+  # in the system temp dir, so the dumps stay out of synced folders
   root = ENV.fetch("CHECK_DIR", File.join(Dir.tmpdir, "archer-vrx-check"))
   failed = false
   CHECK_CAPTURES.each do |name|
-    prefix = "#{CAPTURES}/#{name}"
+    prefix = "#{captures}/#{name}"
     meta = JSON.parse(File.read("#{prefix}.json"))
     words = File.size("#{prefix}.bin") / 2
     skip = words <= 1_400_000 ? 0 : meta.fetch("unsettled_leading_samples", 0)
